@@ -74,7 +74,7 @@ export const PROFILE = {
   email: 'shriya.mohanty082004@gmail.com',
   phone: '+91-6377575469',
   phoneHref: 'tel:+916377575469',
-  resumeUrl: '/shriya-mohanty-resume.pdf',
+  resumeUrl: `${import.meta.env.BASE_URL}shriya-mohanty-resume.pdf`,
   linkedinUrl: 'https://www.linkedin.com/in/shriya-mohanty-513502278/',
   githubUrl: 'https://github.com/shriya-0802',
   leetcodeUrl: 'https://leetcode.com/u/user2213vM/',
