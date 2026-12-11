@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+*.log
+
+# Personal portrait photos excluded from repository per request
+src/assets/shriya-campus-portrait.jpg
+src/assets/shriya-coastal-horizon.jpg
+src/assets/shriya-odisha-waterfront.jpg

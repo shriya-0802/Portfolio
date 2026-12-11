@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+
+  /* Crisp gallery daylight palette */
+  --bg-page: #ffffff;
+  --bg-subtle: #f6f8fc;
+  --bg-surface: #eef2f8;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+
+  --ink-primary: #0b1220;
+  --ink-secondary: #344054;
+  --ink-muted: #667085;
+
+  /* Crisp Cobalt + Indigo + Emerald daylight accents (WCAG AA >= 4.5:1) */
+  --accent: #2563eb;
+  --accent-indigo: #4f46e5;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+  --accent-ink: #ffffff;
+
+  --emerald: #059669;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #a7f3d0;
+
+  --cyan: #0284c7;
+  --cyan-soft: #f0f9ff;
+
+  --line: #e4e9f2;
+  --line-strong: #cdd6e5;
+
+  /* Crisp human-edited engineering typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale (max <= 2.5x min) */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.14vw, 0.84rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.16vw, 0.96rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.28rem);
+  --text-xl: clamp(1.35rem, 1.18rem + 0.7vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.38rem + 1.4vw, 2.55rem);
+  --text-hero: clamp(2.35rem, 1.7rem + 2.6vw, 3.85rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring-snappy: linear(
+    0, 0.009, 0.036 2.1%, 0.148 4.4%, 0.74 12.6%, 0.95 17.5%, 1.036 22.8%,
+    1.044 27.6%, 1.012 38.2%, 0.996 52.8%, 1
+  );
+
+  --container-max: 74rem;
+  --gutter: clamp(1.1rem, 0.6rem + 2.5vw, 2.75rem);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.85rem;
+  --radius-lg: 1.15rem;
+
+  accent-color: var(--accent);
+  scrollbar-color: #cbd5e1 #f6f8fc;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --bg-page: Canvas;
+    --bg-subtle: Canvas;
+    --bg-surface: Canvas;
+    --bg-elevated: Canvas;
+    --ink-primary: CanvasText;
+    --ink-secondary: CanvasText;
+    --ink-muted: GrayText;
+    --accent: Highlight;
+    --accent-ink: HighlightText;
+    --line: CanvasText;
+    --line-strong: CanvasText;
+  }
+}
