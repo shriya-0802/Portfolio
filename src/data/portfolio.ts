@@ -6,8 +6,25 @@ const localPortraits = import.meta.glob<{ default: string }>('../assets/shriya-*
   eager: true,
 });
 
-const getPortraitUrl = (file: string): string | undefined =>
-  localPortraits[`../assets/${file}`]?.default;
+function normalizeExternalImageUrl(rawUrl?: string): string | undefined {
+  const url = rawUrl?.trim();
+  if (!url) return undefined;
+
+  // Convert standard Google Drive share URLs into direct embeddable image URLs
+  const driveMatch =
+    url.match(/drive\.google\.com\/file\/d\/([^/]+)/i) ??
+    url.match(/drive\.google\.com\/open\?id=([^&]+)/i) ??
+    url.match(/drive\.google\.com\/uc\?(?:.*&)?id=([^&]+)/i);
+
+  if (driveMatch?.[1]) {
+    return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w1200`;
+  }
+
+  return url;
+}
+
+const getPortraitUrl = (externalUrl: string | undefined, file: string): string | undefined =>
+  normalizeExternalImageUrl(externalUrl) || localPortraits[`../assets/${file}`]?.default;
 
 export interface PortraitFrame {
   id: string;
@@ -149,7 +166,7 @@ export const HERO_METRICS = [
 const RAW_PORTRAITS: Array<Omit<PortraitFrame, 'src'> & { src?: string }> = [
   {
     id: 'campus',
-    src: getPortraitUrl('shriya-campus-portrait.jpg'),
+    src: getPortraitUrl(import.meta.env.VITE_PORTRAIT_1, 'shriya-campus-portrait.jpg'),
     width: 767,
     height: 1024,
     alt: 'Shriya Mohanty portrait',
@@ -159,7 +176,7 @@ const RAW_PORTRAITS: Array<Omit<PortraitFrame, 'src'> & { src?: string }> = [
   },
   {
     id: 'coastal',
-    src: getPortraitUrl('shriya-coastal-horizon.jpg'),
+    src: getPortraitUrl(import.meta.env.VITE_PORTRAIT_2, 'shriya-coastal-horizon.jpg'),
     width: 695,
     height: 1024,
     alt: 'Shriya Mohanty portrait',
@@ -169,7 +186,7 @@ const RAW_PORTRAITS: Array<Omit<PortraitFrame, 'src'> & { src?: string }> = [
   },
   {
     id: 'odisha',
-    src: getPortraitUrl('shriya-odisha-waterfront.jpg'),
+    src: getPortraitUrl(import.meta.env.VITE_PORTRAIT_3, 'shriya-odisha-waterfront.jpg'),
     width: 752,
     height: 684,
     alt: 'Shriya Mohanty portrait',

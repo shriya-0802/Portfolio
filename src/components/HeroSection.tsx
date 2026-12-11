@@ -155,6 +155,7 @@ export function HeroSection({ onOpenEmailModal }: HeroSectionProps) {
                   width={primaryPortrait.width}
                   height={primaryPortrait.height}
                   fetchPriority="high"
+                  referrerPolicy="no-referrer"
                   className="hero-portrait-img"
                   style={{ objectPosition: primaryPortrait.objectPosition }}
                 />

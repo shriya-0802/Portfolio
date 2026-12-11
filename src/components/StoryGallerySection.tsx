@@ -139,6 +139,7 @@ export function StoryGallerySection({ onExpandImage }: StoryGallerySectionProps)
                           alt={photo.alt}
                           width={photo.width}
                           height={photo.height}
+                          referrerPolicy="no-referrer"
                           className="gallery-img"
                           style={{ objectPosition: photo.objectPosition }}
                         />

@@ -39,6 +39,9 @@ jobs:
       - name: Build production bundle
         env:
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}
+          VITE_PORTRAIT_1: ${{ vars.VITE_PORTRAIT_1 }}
+          VITE_PORTRAIT_2: ${{ vars.VITE_PORTRAIT_2 }}
+          VITE_PORTRAIT_3: ${{ vars.VITE_PORTRAIT_3 }}
         run: |
           BASE_PATH="${PAGES_BASE:-/}"
           case "$BASE_PATH" in

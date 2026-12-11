@@ -93,7 +93,7 @@ export function ImageLightboxDialog({ image, onClose }: ImageLightboxDialogProps
             </button>
           </div>
           <div className="lightbox-media-wrap">
-            <img src={image.src} alt={image.alt} className="lightbox-img" />
+            <img src={image.src} alt={image.alt} referrerPolicy="no-referrer" className="lightbox-img" />
           </div>
         </div>
       )}
